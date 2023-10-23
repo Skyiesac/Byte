@@ -1,3 +1,4 @@
+import 'package:bytepad/Views/Pages/authentication/reset_password_page.dart';
 import 'package:flutter/material.dart';
 
 import '../../../theme_data.dart';
@@ -60,7 +61,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 child: Container(
                   width: size.width*0.9,
                   child: ElevatedButton(
-                    onPressed: (){},
+                    onPressed: (){
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ResetPasswordScreen(),
+                        ),
+                      );
+                    },
                     child: Padding(
                       padding: const EdgeInsets.all(12.0),
                       child: Text("SEND",
@@ -81,7 +89,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 ),
               ),
               SizedBox(height: size.height*0.05,),
-              Image.asset("assets/images/ForgotPasswordImage.jpeg"),
+              Image.asset("assets/images/ForgotPasswordImg.png"),
             ],
           ),
         ),
