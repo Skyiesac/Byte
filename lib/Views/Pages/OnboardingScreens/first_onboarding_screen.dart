@@ -1,3 +1,5 @@
+import 'package:bytepad/Views/Pages/OnboardingScreens/second_onboarding_screen.dart';
+import 'package:bytepad/Views/Pages/login_page.dart';
 import 'package:bytepad/theme_data.dart';
 import 'package:flutter/material.dart';
 
@@ -18,7 +20,14 @@ class FirstOnboardingScreen extends StatelessWidget {
               Align(
                   alignment: Alignment.topRight,
                   child: TextButton(
-                    onPressed: (){},
+                    onPressed: (){
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LoginPage(),
+                        ),
+                      );
+                    },
                     child: const Text("Skip",
                       style: TextStyle(
                           color: blueColor
@@ -26,7 +35,6 @@ class FirstOnboardingScreen extends StatelessWidget {
                     ),
                   )
               ),
-              SizedBox(height: size.height*0.05),
               Image.asset("assets/images/FirstOnboardImage.jpeg"),
               SizedBox(height: size.height*0.05),
               Padding(
@@ -72,7 +80,14 @@ class FirstOnboardingScreen extends StatelessWidget {
                 child: Container(
                   width: size.width*0.9,
                   child: ElevatedButton(
-                    onPressed: (){},
+                    onPressed: (){
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const SecondOnboardingScreen(),
+                        ),
+                      );
+                    },
                     child: Padding(
                       padding: const EdgeInsets.all(12.0),
                       child: Text("NEXT",
