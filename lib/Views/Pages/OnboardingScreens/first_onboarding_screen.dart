@@ -17,11 +17,11 @@ class FirstOnboardingScreen extends StatelessWidget {
             children: [
               Align(
                   alignment: Alignment.topRight,
-                  child: Padding(
-                    padding: EdgeInsets.all(size.width*0.05),
+                  child: TextButton(
+                    onPressed: (){},
                     child: const Text("Skip",
                       style: TextStyle(
-                        color: blueColor,
+                          color: blueColor
                       ),
                     ),
                   )
