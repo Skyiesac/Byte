@@ -23,7 +23,7 @@ Future<void> verifyResetPasswordOTP(String email, String otp, BuildContext conte
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const ResetPasswordScreen(),
+        builder: (context) => ResetPasswordScreen(email: email),
       ),
     );
     print(jsonDecode(response.body));
