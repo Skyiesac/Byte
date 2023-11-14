@@ -1,10 +1,12 @@
 import 'package:bytepad/Utils/Constants/colors.dart';
+import 'package:bytepad/Views/Pages/DocumentViewScreens/papers_collection.dart';
 import 'package:bytepad/Views/Widgets/bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../../../Models/PastYearPapers/papers_listing_model.dart';
 import '../../../Services/PastYearPapers/papers_listing.dart';
-
+import '../../../Services/storage.dart';
+String? accessToken;
 class DocumentListingScreen extends StatefulWidget {
   const DocumentListingScreen({super.key});
 
@@ -15,11 +17,17 @@ class DocumentListingScreen extends StatefulWidget {
 class _DocumentListingScreenState extends State<DocumentListingScreen> {
   late Size size;
   Future<PaperListingModel?>? papersFuture;
+  final SecureStorage secureStorage = SecureStorage();
 
   @override
   void initState() {
     super.initState();
-    papersFuture = paperListing("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzAyMzI1MTM3LCJpYXQiOjE2OTk3MzMxMzcsImp0aSI6ImUxMTVkZjFmZTM0ZTQyMWFiNzUzYWQ3ZWNmMThlYzhhIiwidXNlcl9pZCI6ImFkbWluQGFkbWluLmNvbSJ9.Xkngyodaw18XzRxqz7p-rv5_UI8hQ6RblNP_eT8C3TU");
+    secureStorage.readSecureData('accessToken').then((value) {
+      accessToken = value;
+      setState(() {
+        papersFuture = paperListing(accessToken);
+      });
+    });
   }
 
   @override
@@ -47,7 +55,12 @@ class _DocumentListingScreenState extends State<DocumentListingScreen> {
       floatingActionButton: FloatingActionButton(
         backgroundColor: blueColor,
         onPressed: () {
-          paperListing("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjk5NzMwNzIxLCJpYXQiOjE2OTk3MzA0MjEsImp0aSI6ImRjYjkyMzMxMDFhMjQ5ZGU5Y2I0NmU3NzI2YWJjMmM5IiwidXNlcl9pZCI6Imxha3NoeWEyMjEyMDIyQGFrZ2VjLmFjLmluIn0.Nts9FdNFrKliCxzd0W3xZv1QPVOig2JX-iL1W9j3WHI");
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => MyCollections(),
+            ),
+          );
         },
         tooltip: 'Files',
         child: Icon(Icons.folder_copy_outlined),
@@ -88,22 +101,27 @@ class _DocumentListingScreenState extends State<DocumentListingScreen> {
                         itemCount: snapshot.data!.results!.length,
                         itemBuilder: (context, index) {
                           Results paper = snapshot.data!.results![index];
-                          return Card(
-                            child: ListTile(
-                              title: Text(paper.title ?? ''),
-                              subtitle: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(paper.courses.toString() ?? ''),
-                                  Row(
-                                    children: [
-                                      Text(paper.year.toString() ?? ''),
-                                      SizedBox(width: size.width*0.75,),
-                                      Text(paper.semester.toString() ?? ''),
-                                    ],
-                                  ),
-                                ],
-                              )
+                          return GestureDetector(
+                            onTap: (){
+
+                            },
+                            child: Card(
+                              child: ListTile(
+                                title: Text(paper.title ?? ''),
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(paper.courses.toString() ?? ''),
+                                    Row(
+                                      children: [
+                                        Text(paper.year.toString() ?? ''),
+                                        SizedBox(width: size.width*0.75,),
+                                        Text(paper.semester.toString() ?? ''),
+                                      ],
+                                    ),
+                                  ],
+                                )
+                              ),
                             ),
                           );
                         },
@@ -116,7 +134,7 @@ class _DocumentListingScreenState extends State<DocumentListingScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: MyBottomNavigationBar(),
+      bottomNavigationBar: MyBottomNavigationBar(currentIndex: 1,),
     );
   }
 }
