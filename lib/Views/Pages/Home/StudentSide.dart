@@ -7,14 +7,14 @@ import '../../../Utils/Constants/colors.dart';
 import '../Attendance/student_attendance.dart';
 import '../DocumentViewScreens/learning_section.dart';
 
-class Wrapper extends StatefulWidget {
-  const Wrapper({super.key});
+class StudentSide extends StatefulWidget {
+  const StudentSide({super.key});
 
   @override
-  State<Wrapper> createState() => _WrapperState();
+  State<StudentSide> createState() => _StudentSideState();
 }
 
-class _WrapperState extends State<Wrapper> {
+class _StudentSideState extends State<StudentSide> {
   int _selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
